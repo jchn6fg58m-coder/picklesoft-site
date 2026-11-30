@@ -4,6 +4,11 @@ First draft written from the code and git history on 17 Nov 2026. Jimmy to corre
 Update this file at the end of every pot: where things stand, the next step, open decisions. Newest first.
 Rules for every repo: `~/Developer/CLAUDE.md`.
 
+## 30 Nov 2026
+
+**Bigger Than You:** its status and quick-link tile say "Coming soon" again in place of "November 2026", still
+waiting on Apple (Jimmy, 30 Nov). Its App Store badge slot is unchanged.
+
 ## 25 Nov 2026
 
 **Tools tab:** the Growth IQ placeholder card is replaced by two filled cards, **GrowthMg** ("Measured Growth", for
