@@ -6,6 +6,13 @@ Rules for every repo: `~/Developer/CLAUDE.md`.
 
 ## 30 Nov 2026
 
+**SITE2, marks and lettering (commit da6d992, live):** the cards and quick links show each brand's current mark
+from its brand folder: the Fc and Ns tiles, and AVDB's square, which has a faint ring on its claret card. Each card's
+name and tagline are in the brand's own lettering (Inter, Oswald and JetBrains Mono, Cinzel and Cormorant). That's
+142 KB of WOFF2 in `fonts/brand/`, made and checked by `tools/brand-images.py` (the venv now needs `brotli==1.1.0`).
+Report: `docs/briefs/SITE2_report.md`.
+- [ ] Jimmy: Horologist's tagline in Cormorant Medium (built) or Bold (as the app's titles).
+
 **SITE1, brand alignment (commit 033959c, live):** every card takes its brand's palette (deep shade and ink derived
 in CSS; AA ratios in `docs/briefs/SITE1_report.md`). Horologist has its own green and gold card; GrowthMg and
 BusinessHg are light cards (wheat and pink) with their element tiles as images. The straplines are "Growth. Measured." and
