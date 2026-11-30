@@ -45,6 +45,7 @@ const save = async (name, png, scale = 1) => {
   console.log(`ok   ${name}`);
 };
 const open = async (hash) => {
+  await page.goto('about:blank'); // a hash-only change would keep the old document and any style added to it
   await page.goto(`${BASE}/#${hash}`, { waitUntil: 'networkidle' }); // a fresh profile: nothing cached
   await page.evaluate(async () => {
     document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
@@ -59,6 +60,11 @@ await open('apps');
 const css = await page.evaluate(() => getComputedStyle(document.querySelector('#avdb .game')).getPropertyValue('--app-bg').trim());
 console.log(`AVDB card --app-bg as served: ${css}`);
 if (css.toLowerCase() !== '#7f1733') { console.error('FAIL: the served stylesheet is not the SITE1 one'); failed++; }
+// SITE2: every brand font is used on the Apps tab, so each must have loaded (not fallen back).
+const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.family.replace(/"/g, '').startsWith('Brand '))
+  .map((f) => `${f.family.replace(/"/g, '')} ${f.weight}: ${f.status}`));
+for (const f of fonts) { if (f.endsWith('loaded')) console.log(`ok   ${f}`); else { console.error(`FAIL ${f}`); failed++; } }
+if (fonts.length !== 7) { console.error(`FAIL: ${fonts.length} brand font faces, expected 7`); failed++; }
 
 for (const id of CARDS) {
   const tab = id === 'avdb-website' ? 'websites' : ['growthmg', 'businesshg'].includes(id) ? 'tools' : 'apps';
@@ -78,6 +84,13 @@ await save('tools-dark.webp', await page.locator('#tools').screenshot(), 0.5);
 
 // Phone width: nothing may scroll sideways on any tab.
 await page.setViewportSize({ width: 390, height: 844 });
+for (const id of CARDS) {
+  await open(id);
+  const card = page.locator(`#${id} .game`);
+  const lines = await card.locator('h3').evaluate((h) => Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)));
+  console.log(`ok   ${id} at 390 px: name on ${lines} line(s)`);
+  await save(`card-${id}-390.webp`, await card.screenshot());
+}
 for (const t of TABS) {
   await open(t);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

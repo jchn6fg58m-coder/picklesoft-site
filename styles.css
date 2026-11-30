@@ -195,3 +195,28 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 .fine-doc{margin-top:8px;padding-top:18px;border-top:1px dashed var(--plum-line);font-size:14px;color:var(--soft)}
 
 .game .shots figcaption{color:color-mix(in srgb,var(--cotton) 70%,var(--walnut))}
+
+/* Each brand's own lettering for its card's name and tagline (SITE2, 30 Nov 2026). Everything else on the cards stays
+   in Figtree and DM Mono for reading; the studio's own headings stay Young Serif. Files: fonts/brand/, made by
+   tools/brand-images.py (Latin subset, WOFF2, each SIL OFL licence beside them). */
+@font-face{font-family:"Brand Inter";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/brand/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Brand Inter";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/brand/inter-500.woff2") format("woff2")}
+@font-face{font-family:"Brand Inter";font-style:normal;font-weight:900;font-display:swap;src:url("/fonts/brand/inter-900.woff2") format("woff2")}
+@font-face{font-family:"Brand Oswald";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/brand/oswald-700.woff2") format("woff2")}
+@font-face{font-family:"Brand JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/brand/jetbrains-mono-400.woff2") format("woff2")}
+@font-face{font-family:"Brand Cinzel";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/brand/cinzel-600.woff2") format("woff2")}
+@font-face{font-family:"Brand Cormorant";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/brand/cormorant-garamond-500.woff2") format("woff2")}
+/* AVDB: Inter Black, Inter Medium */
+.app-avdb h3{font-family:"Brand Inter",var(--body);font-weight:900;letter-spacing:-.025em}
+.app-avdb .tag{font-family:"Brand Inter",var(--body);font-weight:500;font-size:19px}
+/* The tile family (FC Score, Net Spend, GrowthMg, BusinessHg): Inter Medium, Inter Regular */
+:is(.app-fcs,.app-ns,.app-tool) h3{font-family:"Brand Inter",var(--body);font-weight:500;letter-spacing:-.02em}
+:is(.app-fcs,.app-ns,.app-tool) .tag{font-family:"Brand Inter",var(--body);font-weight:400;font-size:19px}
+/* Bigger Than You: Oswald Bold in capitals (BRAND.mark), JetBrains Mono */
+.app-bty h3{font-family:"Brand Oswald","Arial Narrow",var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.app-bty .tag{font-family:"Brand JetBrains Mono",var(--mono);font-weight:400;font-size:16px;line-height:1.55}
+/* Horologist: Cinzel SemiBold in capitals (the nameplate), Cormorant Garamond */
+.app-horo h3{font-family:"Brand Cinzel",var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,5.4vw,54px)}
+.app-horo .tag{font-family:"Brand Cormorant",Georgia,serif;font-weight:500;font-size:23px;line-height:1.35}
+/* AVDB's square mark is half claret, so on its own claret card it gets a faint light ring to keep its edge (SITE2). */
+.app-avdb .app-icon{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cotton) 55%,transparent),0 8px 20px rgba(0,0,0,.35)}
