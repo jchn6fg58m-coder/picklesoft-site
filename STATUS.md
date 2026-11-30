@@ -6,6 +6,19 @@ Rules for every repo: `~/Developer/CLAUDE.md`.
 
 ## 30 Nov 2026
 
+**SITE1, brand alignment (commit 033959c, live):** every card takes its brand's palette (deep shade and ink derived
+in CSS; AA ratios in `docs/briefs/SITE1_report.md`). Horologist has its own green and gold card; GrowthMg and
+BusinessHg are light cards (wheat and pink) with their element tiles as images. The straplines are "Growth. Measured." and
+"Health. Gauged.", and FC Score and Net Spend say "Coming soon to the App Store". The Websites tab has avdb.co.uk's description and
+six screenshots. No placeholders remain.
+**Before every push, run `~/Developer/PickleSoft-site/tools/check.sh`:** it checks for placeholders,
+`tools/brand-images.py --check` (icons and tiles against their sources) and duplicate ids. Remake the images with
+`/tmp/bs-venv/bin/python tools/brand-images.py`; remake the screenshots with `tools/shots-avdb.mjs` and `tools/shots-site.mjs`
+(Playwright, using the iMac's Chrome headless with a fresh profile; through heavy-lock.sh).
+- [ ] Jimmy: light (built) or dark Tools cards. Compare `docs/briefs/SITE1_shots/tab-tools.webp` with `tools-dark.webp`.
+- [ ] avdb-site: the home page's "Season page →" link goes to `/aston-villa/season/<season>`, which is a 404 live.
+- [ ] GrowthMg screenshots once there is demo data (never live council records).
+
 **Bigger Than You:** its status and quick-link tile say "Coming soon" again in place of "November 2026", still
 waiting on Apple (Jimmy, 30 Nov). Its App Store badge slot is unchanged.
 
