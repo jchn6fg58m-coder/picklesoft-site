@@ -58,3 +58,9 @@ remade.
 `row-1280.png`, `row-1280-hover-cord.png`, `row-1280-fc-score-privacy-current.png`, `row-390.png`,
 `row-390-scrolled.png`, `home-390-top.png`, `cord-night-{1280,390}.png`, `cord-yellow-{1280,390}.png`,
 `avdb-card-socials-{1280,390}.png`. Made by `tools/shots-site3.mjs` through heavy-lock.sh.
+
+## Live (aa2fe70, pushed 03:05 UTC)
+
+Checked at 03:13 with a cache-busting fetch: 8 marks on `/`, `/licensing/` and `/fc-score/privacy/`; the Cord card and
+AVDB's links on the home page; `avdb-mark.webp`, `ns-mark.webp`, `cord-mark.webp` and `styles.css` byte for byte the
+repo's (sha256 904f8f73…, af29a97c…, bf25e661…, 5767fbfb…).
