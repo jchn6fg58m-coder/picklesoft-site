@@ -4,6 +4,18 @@ First draft written from the code and git history on 17 Nov 2026. Jimmy to corre
 Update this file at the end of every pot: where things stand, the next step, open decisions. Newest first.
 Rules for every repo: `~/Developer/CLAUDE.md`.
 
+## 9 Dec 2026
+
+**SITE3, the marks as a second nav, Cord, social links (live):** a row of the brands' marks under the header on every
+page (Fc, Ns, av, Cd, Mg, Hg, BTY, Horologist; 44 px, each to its card, the current one ringed, scrolls inside itself
+at 390), written by `tools/site3.py`. A Cord card on its night sky (the yellow colouring photographed). AVDB's social
+links on its card from `brand-collateral/socials.json`, the one list (`tools/socials-check.py` in `check.sh`). AVDB's
+mark is the av tile; Net Spend's card takes `#1D3A52`. `brand-images.py` reads a source a brand has dropped (Horologist's
+Cinzel) from git. Report: `docs/briefs/SITE3_report.md`.
+- [ ] Jimmy: Cord on night sky (built) or yellow; a public sentence for Cord; TFT's Bluesky (no TFT card); which
+  profiles are dressed (`show` in socials.json, then `python3 tools/site3.py`); open AVDB's Facebook link once.
+- [ ] Jimmy: Horologist's card nameplate in Cinzel (kept) or Inter (the app's now).
+
 ## 30 Nov 2026
 
 **SITE2, marks and lettering (commit da6d992, live):** the cards and quick links show each brand's current mark

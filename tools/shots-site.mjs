@@ -15,7 +15,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const BASE = (arg('base') || 'https://picklesoft.co.uk').replace(/\/$/, '');
 const OUT = path.resolve(arg('out') || path.join(HERE, '..', 'docs', 'briefs', 'SITE1_shots'));
-const CARDS = ['horologist', 'fc-score', 'net-spend', 'avdb', 'bigger-than-you', 'avdb-website', 'growthmg', 'businesshg'];
+const CARDS = ['horologist', 'fc-score', 'net-spend', 'avdb', 'bigger-than-you', 'cord', 'avdb-website', 'growthmg', 'businesshg'];
 const TABS = ['apps', 'websites', 'tools'];
 // The other choice for GrowthMg and BusinessHg: navy cards, the element tile the only colour.
 const DARK_TOOLS = `.game.app-tool,.game.app-tool.app-hg{--app-bg:#1F2A44;--app-bg-deep:color-mix(in srgb,#1F2A44 60%,#000);

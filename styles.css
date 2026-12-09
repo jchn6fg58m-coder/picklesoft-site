@@ -117,17 +117,18 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
    The site's own walnut and brass stay for the studio's parts. AA ratios: docs/briefs/SITE1_report.md. */
 .app-avdb{--app-bg:#7F1733;--app-accent:#91ABC2;--app-eyebrow:color-mix(in srgb,#91ABC2 85%,var(--cotton))} /* claret, sky; the small eyebrow takes sky lifted 15% toward white for AA */
 .app-fcs{--app-bg:#1F2A44;--app-accent:#9FD4B4}  /* navy, mint */
-.app-ns{--app-bg:#1F2A44;--app-accent:#D4E0F2}   /* navy, name blue */
+.app-ns{--app-bg:#1D3A52;--app-accent:#CFE3EA}   /* the tile's ground a shade apart from FC Score's, towards teal; name blue (BR20, 9 Dec 2026) */
+.app-cord{--app-bg:#0B0E1C;--app-accent:#FFD23F} /* Cord's night sky, cadmium yellow (cord/brand/brand.json; SITE3) */
 .app-bty{--app-bg:#101512;--app-accent:#A9B3AC;--app-status:#FFFFFF} /* ground, line grey, white */
 .app-horo{--app-bg:#0F3324;--app-accent:#C9A24E} /* house green, gold */
-.game:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool){--app-bg-deep:color-mix(in srgb,var(--app-bg) 60%,#000);--app-ink:var(--app-bg-deep);background:linear-gradient(180deg,var(--app-bg) 0%,var(--app-bg-deep) 100%)}
-.game:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool)::before{border-color:color-mix(in srgb,var(--app-accent) 35%,transparent)}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) .eyebrow{color:var(--app-eyebrow,var(--app-accent))}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) .tag{color:color-mix(in srgb,var(--cotton) 88%,var(--app-accent))}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) li{color:color-mix(in srgb,var(--cotton) 90%,var(--app-bg))}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) li::before{background:var(--app-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--app-accent) 25%,transparent)}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) .status{background:var(--app-status,var(--app-accent));color:var(--app-ink)}
-:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool) .status::before{background:var(--app-ink)}
+.game:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord){--app-bg-deep:color-mix(in srgb,var(--app-bg) 60%,#000);--app-ink:var(--app-bg-deep);background:linear-gradient(180deg,var(--app-bg) 0%,var(--app-bg-deep) 100%)}
+.game:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord)::before{border-color:color-mix(in srgb,var(--app-accent) 35%,transparent)}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) .eyebrow{color:var(--app-eyebrow,var(--app-accent))}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) .tag{color:color-mix(in srgb,var(--cotton) 88%,var(--app-accent))}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) li{color:color-mix(in srgb,var(--cotton) 90%,var(--app-bg))}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) li::before{background:var(--app-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--app-accent) 25%,transparent)}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) .status{background:var(--app-status,var(--app-accent));color:var(--app-ink)}
+:is(.app-avdb,.app-fcs,.app-ns,.app-bty,.app-horo,.app-tool,.app-cord) .status::before{background:var(--app-ink)}
 /* GrowthMg and BusinessHg: light cards on their element's colour, navy type, the brand's small-type colour. Flat,
    not a gradient: BusinessHg's small type is AA on its pink only. */
 .app-tool{--app-bg:#FFDEAD;--app-accent:#1F2A44;--app-small:#6B5A3E}        /* magnesium wheat, navy, earth brown */
@@ -210,8 +211,8 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 .app-avdb h3{font-family:"Brand Inter",var(--body);font-weight:900;letter-spacing:-.025em}
 .app-avdb .tag{font-family:"Brand Inter",var(--body);font-weight:500;font-size:19px}
 /* The tile family (FC Score, Net Spend, GrowthMg, BusinessHg): Inter Medium, Inter Regular */
-:is(.app-fcs,.app-ns,.app-tool) h3{font-family:"Brand Inter",var(--body);font-weight:500;letter-spacing:-.02em}
-:is(.app-fcs,.app-ns,.app-tool) .tag{font-family:"Brand Inter",var(--body);font-weight:400;font-size:19px}
+:is(.app-fcs,.app-ns,.app-tool,.app-cord) h3{font-family:"Brand Inter",var(--body);font-weight:500;letter-spacing:-.02em}
+:is(.app-fcs,.app-ns,.app-tool,.app-cord) .tag{font-family:"Brand Inter",var(--body);font-weight:400;font-size:19px}
 /* Bigger Than You: Oswald Bold in capitals (BRAND.mark), JetBrains Mono */
 .app-bty h3{font-family:"Brand Oswald","Arial Narrow",var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
 .app-bty .tag{font-family:"Brand JetBrains Mono",var(--mono);font-weight:400;font-size:16px;line-height:1.55}
@@ -220,3 +221,23 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 .app-horo .tag{font-family:"Brand Cormorant",Georgia,serif;font-weight:500;font-size:23px;line-height:1.35}
 /* AVDB's square mark is half claret, so on its own claret card it gets a faint light ring to keep its edge (SITE2). */
 .app-avdb .app-icon{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cotton) 55%,transparent),0 8px 20px rgba(0,0,0,.35)}
+
+/* SITE3 (Jimmy, 8 Dec 2026): the brands' own marks as a second nav under the header, each a link to its card. 44 px,
+   the name shown on hover and focus (always the link's name); at phone width the row scrolls sideways inside itself. */
+.marks{border-bottom:1px solid var(--plum-line)}
+.marks-row{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding-block:10px;scrollbar-width:thin}
+.marks .mk{flex:none;display:inline-flex;align-items:center;gap:0;height:52px;padding:4px;border-radius:12px;color:var(--cotton);text-decoration:none;font-size:14px;font-weight:500}
+.mk img{width:44px;height:44px;border-radius:9px;display:block;flex:none}
+.mk-name{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .15s,margin .15s}
+.mk:hover,.mk:focus-visible{background:var(--plum)}
+.mk:hover .mk-name,.mk:focus-visible .mk-name{max-width:180px;margin:0 8px 0 10px}
+.mk[aria-current] img{box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--pickle)}
+.mk[aria-current]{margin-inline:2px}
+/* each card's links (brand-collateral/socials.json, only those shown): simple glyphs in the card's own accent */
+.socials{margin-top:16px;display:flex;gap:6px;flex-wrap:wrap}
+.socials a{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;color:var(--app-accent,var(--pickle));border:1px solid color-mix(in srgb,var(--app-accent,var(--pickle)) 45%,transparent)}
+.socials a:hover{background:color-mix(in srgb,var(--app-accent,var(--pickle)) 18%,transparent)}
+.foot .socials{margin-top:0}
+/* Cord on its own yellow, the other colouring Jimmy chooses between (shown in the SITE3 report only) */
+.game.app-cord.cord-day{--app-bg:#FFD23F;--app-accent:#1F2A44;--app-small:#6B5400;--app-bg-deep:var(--app-bg);--app-ink:var(--app-bg);--app-eyebrow:var(--app-small);color:var(--app-accent)}
+.app-cord.cord-day :is(h3,.tag){color:var(--app-accent)}

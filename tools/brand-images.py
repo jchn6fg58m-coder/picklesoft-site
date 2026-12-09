@@ -28,7 +28,8 @@ SIZE = 512
 MARKS = {  # images/<name> <- source
     "fcs-mark.webp": DEV / "tft-app/brand/fc-score-tile-1024.png",
     "ns-mark.webp": DEV / "netspend-app/brand/net-spend-tile-1024.png",
-    "avdb-mark.webp": DEV / "avdb-site/public/brand/avdb-mark-square-1024.png",
+    "avdb-mark.webp": DEV / "avdb-site/public/brand/avdb-tile-1024.png",   # the av tile (BR20, 9 Dec 2026)
+    "cord-mark.webp": DEV / "cord/brand/cord-tile-1024.png",               # the Cd tile (BR21; SITE3)
     "bty-icon.webp": DEV / "bty-app/assets/icon.png",
     "horologist-icon.webp": DEV / "Horologist/Brand/AppIcon/AppIcon-light-1024pt@1x-1024px.png",
 }
@@ -56,6 +57,27 @@ LICENCES = {
     "Cinzel-OFL.txt": HO / "OFL-Cinzel.txt",
     "CormorantGaramond-OFL.txt": HO / "OFL-CormorantGaramond.txt",
 }
+# Sources a brand has since removed, read as they were at the last commit that held them (9 Dec 2026: Horologist's Pot
+# 197b dropped Cinzel for Inter; the site's card keeps its Cinzel nameplate until Jimmy says otherwise).
+RETIRED = {
+    HO / "Cinzel.ttf": ("Horologist", "7eb5204e", "Horologist/Resources/Fonts/Cinzel.ttf"),
+    HO / "OFL-Cinzel.txt": ("Horologist", "7eb5204e", "Horologist/Resources/Fonts/OFL-Cinzel.txt"),
+}
+
+
+def read(src):
+    """A source's bytes: the file, or for a retired one, git's copy at the commit named in RETIRED."""
+    if src in RETIRED:
+        import subprocess
+        repo, commit, path = RETIRED[src]
+        return subprocess.run(["git", "-C", str(DEV / repo), "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
+    return src.read_bytes()
+
+
+def named(src):
+    return f"{src.relative_to(DEV)}" + (f" (as at {RETIRED[src][0]}@{RETIRED[src][1]})" if src in RETIRED else "")
+
+
 # Google Fonts' "latin" range, plus the curly quotes and dashes the cards use (inside U+2000-206F).
 LATIN = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,"
          "U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
@@ -82,7 +104,7 @@ def woff2(src, axes):
     from fontTools.subset import Options, Subsetter, parse_unicodes
     from fontTools.varLib.instancer import instantiateVariableFont
 
-    font = TTFont(src, recalcTimestamp=False)
+    font = TTFont(io.BytesIO(read(src)), recalcTimestamp=False)
     if axes:
         font = instantiateVariableFont(font, axes)
     opts = Options()
@@ -105,13 +127,13 @@ def main(check):
     def put(out, data, src, label):
         if check:
             if not out.exists() or out.read_bytes() != data:
-                bad.append(f"{label}: differs from {src.relative_to(DEV)}")
+                bad.append(f"{label}: differs from {named(src)}")
             else:
-                print(f"ok    {label}  <- {src.relative_to(DEV)}")
+                print(f"ok    {label}  <- {named(src)}")
         else:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_bytes(data)
-            print(f"wrote {label}  <- {src.relative_to(DEV)}  ({len(data):,} bytes)")
+            print(f"wrote {label}  <- {named(src)}  ({len(data):,} bytes)")
 
     for name, src in MARKS.items():
         out, want = SITE / "images" / name, mark_pixels(src)
@@ -129,7 +151,7 @@ def main(check):
     for name, (src, axes) in FONTS.items():
         put(SITE / "fonts/brand" / name, woff2(src, axes), src, f"fonts/brand/{name}")
     for name, src in LICENCES.items():
-        put(SITE / "fonts/brand" / name, src.read_bytes(), src, f"fonts/brand/{name}")
+        put(SITE / "fonts/brand" / name, read(src), src, f"fonts/brand/{name}")
     if bad:
         print("\nFAIL: run tools/brand-images.py (without --check) and commit the copies.\n  " + "\n  ".join(bad))
         return 1
