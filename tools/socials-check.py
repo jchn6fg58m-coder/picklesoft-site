@@ -8,7 +8,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 LIST = json.loads((SITE.parent / "brand-collateral/socials.json").read_text())["brands"]
-CARD = {"fc-score": "fc-score", "net-spend": "net-spend", "avdb": "avdb", "bty": "bigger-than-you", "horologist": "horologist", "cord": "cord"}
+CARD = {"fc-score": "fc-score", "net-spend": "net-spend", "avdb": "avdb", "bty": "bigger-than-you", "horologist": "horologist", "cord": "cord", "tft": "tft"}
 PLATFORM = {"x": "X", "bluesky": "Bluesky", "instagram": "Instagram", "facebook": "Facebook"}
 LINK = re.compile(r'<a href="([^"]*)" rel="([^"]*)" data-social="([^":]+):([^"]+)" aria-label="([^"]*)">')
 bad, notes = [], []

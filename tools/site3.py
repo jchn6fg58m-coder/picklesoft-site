@@ -9,14 +9,15 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 DEV = SITE.parent
 SOCIALS = json.loads((DEV / "brand-collateral/socials.json").read_text())["brands"]
+TFT = json.loads((DEV / "brand-collateral/tft/brand.json").read_text())
 
 # the row's order (the brief): Fc, Ns, av, Cd, Mg, Hg, then Bigger Than You's and Horologist's app icons
 MARKS = [("fc-score", "FC Score", "/images/fcs-mark.webp"), ("net-spend", "Net Spend", "/images/ns-mark.webp"),
          ("avdb", "AVDB", "/images/avdb-mark.webp"), ("cord", "Cord", "/images/cord-mark.webp"),
          ("growthmg", "GrowthMg", "/images/growthmg-tile.svg"), ("businesshg", "BusinessHg", "/images/businesshg-tile.svg"),
          ("bigger-than-you", "Bigger Than You", "/images/bty-icon.webp"), ("horologist", "Horologist", "/images/horologist-icon.webp")]
-# which card a brand's links go on: its section's id on the home page (TFT has no card: its links aren't shown)
-CARD = {"fc-score": "fc-score", "net-spend": "net-spend", "avdb": "avdb", "bty": "bigger-than-you", "horologist": "horologist", "cord": "cord"}
+# which card a brand's links go on: its section's id on the home page
+CARD = {"fc-score": "fc-score", "net-spend": "net-spend", "avdb": "avdb", "bty": "bigger-than-you", "horologist": "horologist", "cord": "cord", "tft": "tft"}
 PLATFORM = {"x": "X", "bluesky": "Bluesky", "instagram": "Instagram", "facebook": "Facebook"}
 # simple glyphs, drawn in the text's colour (no platform's artwork)
 GLYPH = {
@@ -51,6 +52,25 @@ def links(slug):
     return f'<p class="socials">{"".join(out)}</p>' if out else ""
 
 
+def tft_card():
+    """Jimmy, 9 Dec 2026: TFT's small card on the Websites tab; every word and the address from brand-collateral/tft/brand.json."""
+    e = html.escape
+    site = TFT["site"]
+    return ("\n  <section class=\"wrap\" id=\"tft\" aria-labelledby=\"h-tft\">\n"
+            "    <div class=\"game app-tft\">\n"
+            "      <div class=\"wrap tft-card\">\n"
+            "        <img src=\"/images/tft-mark.webp\" width=\"84\" height=\"84\" alt=\"\">\n"
+            f"        <p class=\"eyebrow\">{e(site['name'])}</p>\n"
+            f"        <h3 id=\"h-tft\">{e(TFT['name'])}</h3>\n"
+            f"        <p class=\"tag\">{e(TFT['line'])}</p>\n"
+            f"        <p class=\"store\"><a class=\"visit\" href=\"{e(site['url'])}\">Read on {e(site['name'])}</a></p>\n"
+            "      </div>\n"
+            "    </div>\n"
+            "  </section>\n")
+
+
+TFT_RE = re.compile(r'\n  <section class="wrap" id="tft".*?</section>\n', re.S)
+WEB_END = "\n  </div>\n\n  <!-- Tools -->"
 ROW_RE = re.compile(r'\n<nav class="marks" aria-label="Our brands">.*?</nav>', re.S)
 SOC_RE = re.compile(r'\n *<p class="socials">.*?</p>', re.S)
 
@@ -65,6 +85,9 @@ for f in sorted(SITE.rglob("*.html")):
     s = s.replace("</header>", "</header>\n" + row(current_of(rel)), 1)
     s = SOC_RE.sub("", s)
     if rel == "index.html":
+        s = TFT_RE.sub("", s)
+        assert s.count(WEB_END) == 1, "the Websites panel's end isn't where site3.py expects it"
+        s = s.replace(WEB_END, tft_card() + WEB_END, 1)
         for slug, card in CARD.items():
             ln = links(slug)
             if not ln:

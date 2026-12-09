@@ -6,15 +6,20 @@ Rules for every repo: `~/Developer/CLAUDE.md`.
 
 ## 9 Dec 2026
 
+**SITE4, Jimmy's answers (live):** TFT's small card on the Websites tab (from `brand-collateral/tft/brand.json`: name,
+line, the Substack's address; its Bluesky link); Horologist's card as the app (Cormorant Garamond Bold title, Inter
+SemiBold labels, Cinzel dropped); Cord stays on its night sky, no description until Jimmy gives one; no new profiles
+dressed. Report: `docs/briefs/SITE4_report.md`.
+- [ ] Jimmy: open AVDB's Facebook link once in Chrome (from SITE3).
+- [ ] Jimmy: Horologist's tagline in Cormorant Medium (built) or Bold (from SITE2).
+
 **SITE3, the marks as a second nav, Cord, social links (live):** a row of the brands' marks under the header on every
 page (Fc, Ns, av, Cd, Mg, Hg, BTY, Horologist; 44 px, each to its card, the current one ringed, scrolls inside itself
 at 390), written by `tools/site3.py`. A Cord card on its night sky (the yellow colouring photographed). AVDB's social
 links on its card from `brand-collateral/socials.json`, the one list (`tools/socials-check.py` in `check.sh`). AVDB's
 mark is the av tile; Net Spend's card takes `#1D3A52`. `brand-images.py` reads a source a brand has dropped (Horologist's
 Cinzel) from git. Report: `docs/briefs/SITE3_report.md`.
-- [ ] Jimmy: Cord on night sky (built) or yellow; a public sentence for Cord; TFT's Bluesky (no TFT card); which
-  profiles are dressed (`show` in socials.json, then `python3 tools/site3.py`); open AVDB's Facebook link once.
-- [ ] Jimmy: Horologist's card nameplate in Cinzel (kept) or Inter (the app's now).
+- Answered 9 Dec (SITE4): night sky; no Cord sentence yet; a TFT card; no profiles dressed yet; Horologist as the app.
 
 ## 30 Nov 2026
 
@@ -23,7 +28,6 @@ from its brand folder: the Fc and Ns tiles, and AVDB's square, which has a faint
 name and tagline are in the brand's own lettering (Inter, Oswald and JetBrains Mono, Cinzel and Cormorant). That's
 142 KB of WOFF2 in `fonts/brand/`, made and checked by `tools/brand-images.py` (the venv now needs `brotli==1.1.0`).
 Report: `docs/briefs/SITE2_report.md`.
-- [ ] Jimmy: Horologist's tagline in Cormorant Medium (built) or Bold (as the app's titles).
 
 **SITE1, brand alignment (commit 033959c, live):** every card takes its brand's palette (deep shade and ink derived
 in CSS; AA ratios in `docs/briefs/SITE1_report.md`). Horologist has its own green and gold card; GrowthMg and

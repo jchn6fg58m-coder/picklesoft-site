@@ -55,12 +55,10 @@ await page.locator('.marks-row').evaluate((r) => { r.scrollLeft = r.scrollWidth;
 await shot(page, 'row-390-scrolled.png', page.locator('header + .marks'));
 await shot(page, 'home-390-top.png');
 await page.context().close();
-// Cord, both colourings; AVDB with its links
+// Cord on its night sky (Jimmy, 9 Dec 2026: as built); AVDB with its links
 for (const width of [1280, 390]) {
   page = await open('/#cord', width);
   await shot(page, `cord-night-${width}.png`, page.locator('#cord'));
-  await page.evaluate(() => document.querySelector('#cord .game').classList.add('cord-day'));
-  await shot(page, `cord-yellow-${width}.png`, page.locator('#cord'));
   await page.goto(BASE + '/#avdb'); await page.waitForTimeout(400);
   await shot(page, `avdb-card-socials-${width}.png`, page.locator('#avdb'));
   await page.context().close();

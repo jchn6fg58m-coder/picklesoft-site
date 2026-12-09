@@ -205,7 +205,8 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 @font-face{font-family:"Brand Inter";font-style:normal;font-weight:900;font-display:swap;src:url("/fonts/brand/inter-900.woff2") format("woff2")}
 @font-face{font-family:"Brand Oswald";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/brand/oswald-700.woff2") format("woff2")}
 @font-face{font-family:"Brand JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/brand/jetbrains-mono-400.woff2") format("woff2")}
-@font-face{font-family:"Brand Cinzel";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/brand/cinzel-600.woff2") format("woff2")}
+@font-face{font-family:"Brand Inter";font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/brand/inter-600.woff2") format("woff2")}
+@font-face{font-family:"Brand Cormorant";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/brand/cormorant-garamond-700.woff2") format("woff2")}
 @font-face{font-family:"Brand Cormorant";font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/brand/cormorant-garamond-500.woff2") format("woff2")}
 /* AVDB: Inter Black, Inter Medium */
 .app-avdb h3{font-family:"Brand Inter",var(--body);font-weight:900;letter-spacing:-.025em}
@@ -216,8 +217,10 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 /* Bigger Than You: Oswald Bold in capitals (BRAND.mark), JetBrains Mono */
 .app-bty h3{font-family:"Brand Oswald","Arial Narrow",var(--body);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
 .app-bty .tag{font-family:"Brand JetBrains Mono",var(--mono);font-weight:400;font-size:16px;line-height:1.55}
-/* Horologist: Cinzel SemiBold in capitals (the nameplate), Cormorant Garamond */
-.app-horo h3{font-family:"Brand Cinzel",var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,5.4vw,54px)}
+/* Horologist as the app (its Pot 197b; Jimmy, 9 Dec 2026): Cormorant Garamond Bold for the title, Inter SemiBold small
+   capitals for the labels (eyebrow and status, tracked as the app's eyebrow), the tagline Cormorant Garamond. No Cinzel. */
+.app-horo h3{font-family:"Brand Cormorant",Georgia,serif;font-weight:700;letter-spacing:0;font-size:clamp(40px,6vw,60px)}
+.app-horo :is(.eyebrow,.status){font-family:"Brand Inter",var(--body);font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:12px}
 .app-horo .tag{font-family:"Brand Cormorant",Georgia,serif;font-weight:500;font-size:23px;line-height:1.35}
 /* AVDB's square mark is half claret, so on its own claret card it gets a faint light ring to keep its edge (SITE2). */
 .app-avdb .app-icon{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cotton) 55%,transparent),0 8px 20px rgba(0,0,0,.35)}
@@ -239,5 +242,16 @@ footer{border-top:1px solid var(--plum-line);padding-block:28px 40px;color:var(-
 .socials a:hover{background:color-mix(in srgb,var(--app-accent,var(--pickle)) 18%,transparent)}
 .foot .socials{margin-top:0}
 /* Cord on its own yellow, the other colouring Jimmy chooses between (shown in the SITE3 report only) */
-.game.app-cord.cord-day{--app-bg:#FFD23F;--app-accent:#1F2A44;--app-small:#6B5400;--app-bg-deep:var(--app-bg);--app-ink:var(--app-bg);--app-eyebrow:var(--app-small);color:var(--app-accent)}
-.app-cord.cord-day :is(h3,.tag){color:var(--app-accent)}
+
+/* TFT (Jimmy, 9 Dec 2026): a small card on the Websites tab, written by tools/site3.py from brand-collateral/tft/brand.json
+   (name, line, the Substack's address); paper and TFT red, red on paper 5.06:1. */
+.game.app-tft{--app-bg:#F1F0EC;--app-accent:#B0403A;--app-ink:#F1F0EC;background:var(--app-bg);color:var(--app-accent);padding-block:28px}
+.game.app-tft::before{border-color:color-mix(in srgb,var(--app-accent) 35%,transparent)}
+.app-tft .tft-card{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;position:relative}
+.app-tft .tft-card > img{grid-row:span 5;align-self:start;width:84px;height:84px;border-radius:12px;display:block}
+.app-tft :is(.eyebrow,h3,.tag){color:var(--app-accent)}
+.app-tft h3{font-size:clamp(28px,4vw,36px);margin-top:0}
+.app-tft .tag{margin-top:0;font-size:18px}
+.app-tft .store{margin-top:8px}
+.app-tft .socials{margin-top:8px}
+@media (max-width:520px){.app-tft .tft-card{grid-template-columns:1fr}.app-tft .tft-card > img{grid-row:auto}}

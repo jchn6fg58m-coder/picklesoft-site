@@ -30,6 +30,7 @@ MARKS = {  # images/<name> <- source
     "ns-mark.webp": DEV / "netspend-app/brand/net-spend-tile-1024.png",
     "avdb-mark.webp": DEV / "avdb-site/public/brand/avdb-tile-1024.png",   # the av tile (BR20, 9 Dec 2026)
     "cord-mark.webp": DEV / "cord/brand/cord-tile-1024.png",               # the Cd tile (BR21; SITE3)
+    "tft-mark.webp": DEV / "brand-collateral/tft/tft-logo-1024.png",       # TFT's card on Websites (Jimmy, 9 Dec 2026)
     "bty-icon.webp": DEV / "bty-app/assets/icon.png",
     "horologist-icon.webp": DEV / "Horologist/Brand/AppIcon/AppIcon-light-1024pt@1x-1024px.png",
 }
@@ -46,36 +47,27 @@ FONTS = {
     "inter-900.woff2": (AV / "Inter-Black.ttf", None),          # AVDB's name
     "oswald-700.woff2": (BC / "Oswald-Bold.ttf", None),         # Bigger Than You's name
     "jetbrains-mono-400.woff2": (BC / "JetBrainsMono-Regular.ttf", None),  # Bigger Than You's tagline
-    "cinzel-600.woff2": (HO / "Cinzel.ttf", {"wght": 600}),     # Horologist's name (the nameplate)
+    # Horologist as the app (its Pot 197b; Jimmy, 9 Dec 2026): Cormorant Garamond Bold titles, Inter SemiBold labels
+    "cormorant-garamond-700.woff2": (HO / "CormorantGaramond.ttf", {"wght": 700}),  # Horologist's name (a title)
     "cormorant-garamond-500.woff2": (HO / "CormorantGaramond.ttf", {"wght": 500}),  # Horologist's tagline
+    "inter-600.woff2": (HO / "Inter.ttf", {"wght": 600, "opsz": 14}),               # Horologist's labels (eyebrow, status)
 }
 LICENCES = {
     "Inter-OFL.txt": BC / "Inter-OFL.txt",
     "Inter-OFL-avdb.txt": AV / "OFL.txt",
     "Oswald-OFL.txt": BC / "Oswald-OFL.txt",
     "JetBrainsMono-OFL.txt": BC / "JetBrainsMono-OFL.txt",
-    "Cinzel-OFL.txt": HO / "OFL-Cinzel.txt",
+    "Inter-OFL-horologist.txt": HO / "OFL-Inter.txt",
     "CormorantGaramond-OFL.txt": HO / "OFL-CormorantGaramond.txt",
-}
-# Sources a brand has since removed, read as they were at the last commit that held them (9 Dec 2026: Horologist's Pot
-# 197b dropped Cinzel for Inter; the site's card keeps its Cinzel nameplate until Jimmy says otherwise).
-RETIRED = {
-    HO / "Cinzel.ttf": ("Horologist", "7eb5204e", "Horologist/Resources/Fonts/Cinzel.ttf"),
-    HO / "OFL-Cinzel.txt": ("Horologist", "7eb5204e", "Horologist/Resources/Fonts/OFL-Cinzel.txt"),
 }
 
 
 def read(src):
-    """A source's bytes: the file, or for a retired one, git's copy at the commit named in RETIRED."""
-    if src in RETIRED:
-        import subprocess
-        repo, commit, path = RETIRED[src]
-        return subprocess.run(["git", "-C", str(DEV / repo), "show", f"{commit}:{path}"], capture_output=True, check=True).stdout
     return src.read_bytes()
 
 
 def named(src):
-    return f"{src.relative_to(DEV)}" + (f" (as at {RETIRED[src][0]}@{RETIRED[src][1]})" if src in RETIRED else "")
+    return f"{src.relative_to(DEV)}"
 
 
 # Google Fonts' "latin" range, plus the curly quotes and dashes the cards use (inside U+2000-206F).
